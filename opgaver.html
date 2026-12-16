@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0b'/%3E%3Ccircle cx='7' cy='16' r='3' fill='%237cff5a'/%3E%3Ccircle cx='15' cy='16' r='4.5' fill='%237cff5a'/%3E%3Ccircle cx='25' cy='16' r='4.5' fill='%237cff5a'/%3E%3C/svg%3E">
+<title>Opgaver · Creative Craft</title>
+<style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--bgl:13.5;--bg:hsl(0 0% calc(var(--bgl)*1%));--fg:#f3f3ee;--muted:#c4c4be;--line:#5c5c5c;--cline:hsl(0 0% calc((var(--bgl) - 6)*1%));--box:hsl(0 0% calc((var(--bgl) - 10)*1%));--green:#7cff5a;--cream:#f0ffb4;--accent:var(--green);--lime:var(--green)}
+*{box-sizing:border-box}
+::selection{background:var(--green);color:#0b0b0b}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+html{background:var(--bg);min-height:100%}
+body{margin:0;color:var(--fg);font:17px/1.6 'Inter Tight',system-ui,-apple-system,Segoe UI,sans-serif;position:relative}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(40% 40% at 22% 25%,#223224,transparent 70%),radial-gradient(38% 38% at 78% 30%,#2a2841,transparent 70%),radial-gradient(42% 42% at 60% 80%,#3d2a27,transparent 70%),radial-gradient(34% 34% at 15% 80%,#232f3a,transparent 70%);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(noise.png) 0 0/256px 256px}
+@keyframes drift{0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,4%,0) rotate(8deg) scale(1.12)}100%{transform:translate3d(-2%,6%,0) rotate(-6deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+h1.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html{scrollbar-gutter:stable;--pad:clamp(1.5rem,4.4vw,4.5rem)}
+header.top{padding:1.4rem var(--pad) .4rem}
+header.top a{color:var(--fg);text-decoration:none}
+header.top .in,main{max-width:1500px;margin:0 auto}
+header.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.dots{display:inline-flex;align-items:center;gap:3px}
+.dots i{display:block;border-radius:50%;background:var(--green)}
+.dots i:nth-child(1){width:9px;height:9px}.dots i:nth-child(2),.dots i:nth-child(3){width:15px;height:15px}
+header.top nav{display:flex;flex-wrap:wrap;gap:.35rem}
+header.top nav a{font-weight:500;color:var(--muted);padding:.3rem .95rem;border-radius:999px;border:1px solid transparent;transition:color .15s,border-color .15s,background .15s}
+header.top nav a:hover{color:var(--fg);border-color:var(--line)}
+header.top nav a[aria-current=page]{color:var(--fg);border-color:var(--fg);font-weight:700}
+main{padding:2.5rem var(--pad) 5rem;overflow-wrap:anywhere}
+h1{font-size:clamp(1.8rem,4.2vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:var(--fg);margin:0 0 1rem}
+main h2{margin:2.4rem 0 .6rem;font-size:1.7rem;letter-spacing:-.02em;line-height:1.15}
+main h3{margin:2rem 0 .3rem;font-size:1.2rem;letter-spacing:-.01em;color:var(--fg)}
+a{color:var(--fg);text-decoration-color:var(--green);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--green)}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+details{background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:18px;padding:.9rem 1.2rem;margin:.75rem 0}
+summary{cursor:pointer}
+table{border-collapse:collapse;max-width:100%}
+td,th{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+iframe{max-width:100%;border-radius:12px}
+@media (max-width:700px){
+table,tbody,tr,td{display:block;width:100%!important;height:auto!important}
+td:empty{display:none}
+td{border-width:0 0 1px}
+iframe{width:100%!important;height:auto!important;aspect-ratio:16/9}
+}
+img{max-width:100%;height:auto;border-radius:14px}
+.meta{display:inline-block;color:var(--fg);background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:999px;padding:.2rem .9rem;font-size:.9rem;margin:0 0 2rem}
+.back{margin:0 0 1.2rem;font-size:.95rem}
+main li{margin:.6rem 0}
+.m{color:var(--muted);font-size:.92rem}
+.lead{color:var(--fg);opacity:.85;font-size:1.2rem;line-height:1.5;margin:0 0 2rem;max-width:36rem}
+.feature a{display:block;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:24px;padding:1.5rem;text-decoration:none;color:var(--fg);margin:0 0 2rem}
+.feature a:hover{border-color:var(--fg)}
+.feature .eyebrow{display:block;color:var(--green);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.feature strong{display:block;font-size:1.5rem;margin:.2rem 0}
+.feature .sum{color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:.25rem 1.8rem;margin:0 0 1.2rem;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);padding:.5rem 0 .5rem;margin-bottom:-1px;cursor:pointer;transition:color .15s}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--fg)}
+.tabs .n{font-weight:400;font-size:.9rem;color:var(--muted)}
+.intro{color:var(--muted);margin:0 0 1.2rem;max-width:42rem}
+.tabrow{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;border-bottom:1px solid var(--line);position:relative}
+.tabrow .tabs{margin:0;border-bottom:0;flex:1 1 auto}
+.omo{flex:0 0 auto;padding-bottom:.35rem}
+.omo-b{font:inherit;font-size:.95rem;display:inline-flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:.3rem .85rem .3rem .65rem;cursor:pointer;transition:color .15s,border-color .15s}
+.omo-b svg{display:block;flex:none}
+.omo-b:hover,.omo-b[aria-expanded=true]{color:var(--fg);border-color:var(--fg)}
+.omo-p{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(22rem,100%);background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.omo-p[hidden]{display:none}
+.omo-p p{margin:0;color:var(--fg);line-height:1.5}
+.rmeta{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:.4rem}
+.rmeta p{max-width:none}
+@media(max-width:700px){.rmeta{grid-template-columns:1fr}}
+@media(max-width:700px){.tabrow{flex-wrap:wrap;border-bottom:0}.tabrow .tabs{flex:1 1 100%;border-bottom:1px solid var(--line)}.omo{margin:.7rem 0 0 auto;padding:0}}
+body.in-retning .intro{display:none}
+.sp{min-height:var(--sp-h,100vh);display:flex;align-items:center}
+.sp p{text-wrap:pretty;margin:0;max-width:var(--sp-mw,20em);font-size:calc(clamp(1.9rem,4.7vw,3.5rem)*var(--sp-fs,1));line-height:var(--sp-lh,1.3);letter-spacing:var(--sp-ls,0em);font-weight:var(--sp-w,400);opacity:.16;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
+.sp.on p{opacity:1}
+.sp-eb{flex-direction:column;align-items:flex-start;justify-content:center}
+.eyebrow{display:inline-block;font-size:clamp(.9rem,1.1vw,1.05rem);font-weight:500;letter-spacing:.01em;line-height:1.2;color:var(--fg);padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;margin:0 0 1.4rem;opacity:.16;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
+.sp.on .eyebrow{opacity:1}
+.sp p .pgap{display:block;height:var(--sp-pg,.6em)}
+.rot{white-space:pre-wrap}
+.rot-o{position:absolute;left:0;top:0;white-space:pre-wrap;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;background:url(noise.png) 0 0/256px 256px,linear-gradient(90deg,#9fb09a,#7ed36a 60%,#c3e0a8);-webkit-background-clip:text;background-clip:text;transition:filter .2s ease-out}
+.rot-o.hot{filter:brightness(1.3) saturate(1.2)}
+.rot-i{cursor:pointer;outline:0}
+.rot-o span{transition:opacity .18s ease-out}
+.sp-vid,.sp-gfx,.sp-gap{min-height:0;padding:12vh 0;opacity:.16;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
+.sp-vid.on,.sp-gfx.on,.sp-gap.on{opacity:1}
+.sp-vid figure,.sp-gfx figure{margin:0}
+.sp-vid figure{grid-column:2}
+.sp-vid.sp-wide figure video{height:auto;width:min(88vw,680px);aspect-ratio:720/396}
+.sp-gfx{display:block;width:100%}
+.sp-gfx figure{width:100%}
+.gfx-ph{display:grid;place-items:center;width:100%;min-height:min(80vh,720px);border:2px dashed var(--line);border-radius:28px;color:var(--muted);font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.sp-vid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(.75rem,3vw,3rem)}
+.sp-vid figure video{display:block;height:min(74vh,620px);aspect-ratio:720/1060;max-width:100%;border-radius:22px;background:#000;object-fit:cover}
+.yt-crop{position:relative;width:min(88vw,520px);aspect-ratio:320/270;overflow:hidden;border-radius:22px;background:#000}
+.yt-crop iframe{position:absolute;left:0;top:-55.65%;width:100%;height:210.7%;border:0}
+.fl{position:relative;height:min(74vh,620px)}
+.fl video{position:absolute;width:min(64%,240px);aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#000;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.fl-l video:nth-child(1){right:6%;top:4%;transform:rotate(-4deg)}
+.fl-l video:nth-child(2){right:30%;bottom:6%;transform:rotate(3deg)}
+.fl-r video:nth-child(1){left:6%;top:10%;transform:rotate(3deg)}
+.fl-r video:nth-child(2){left:30%;bottom:2%;transform:rotate(-3deg)}
+@media (max-width:900px){.sp-vid{display:block}.fl{display:none}}
+.sp b{padding:0 .14em;margin:0 -.14em;font-weight:inherit;--g1:#9fb09a;--g2:#7ed36a;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background:url(noise.png) 0 0/256px 256px,linear-gradient(90deg,var(--g1),var(--g2) 50%,var(--fg) 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;transition:background-position .9s cubic-bezier(.23,1,.32,1) .15s,filter .2s ease-out}
+.sp b:nth-of-type(3n+2){--g1:#b7c7ae;--g2:#93dd7a}
+.sp b:nth-of-type(3n){--g1:#8da28a;--g2:#c3e0a8}
+.sp.on b,.scrl.editing .sp b{background-position:0 0,0 0}
+.sp b[data-m]{cursor:pointer;outline-offset:2px}
+.sp.on b[data-m].hot{filter:brightness(1.3) saturate(1.2)}
+.scrl.editing .sp p{opacity:1;outline:0}
+.scrl.editing .sp p:focus{box-shadow:0 0 0 2px var(--green);border-radius:6px}
+.hv{position:fixed;z-index:60;width:min(470px,calc(100vw - 20px));pointer-events:none;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .16s ease-out,transform .22s cubic-bezier(.23,1,.32,1)}
+.hv.show{opacity:1;transform:none}
+.hv .vv{position:relative}
+.hv video{position:absolute;width:47%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#000;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.hv.n1 .vv{height:330px}
+.hv.n1 video{left:50%;top:2%;transform:translateX(-50%) rotate(-2deg)}
+.hv.row .vv{display:flex;justify-content:center;align-items:center;padding:6px 0}
+.hv.row video{position:relative;flex:none;margin-left:-16px}
+.hv.row video:first-child{margin-left:0}
+.hv.row video:nth-child(odd){transform:rotate(-2deg)}
+.hv.row video:nth-child(even){transform:rotate(2deg)}
+.hv.row video:nth-child(3n){transform:rotate(-1deg)}
+.hv .ht{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.hv .vv+.ht{margin-top:16px}
+.hv .ht span{padding:8px 16px;border-radius:999px;background:rgba(10,10,10,.9);color:var(--fg);font-size:1.15rem;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 14px 36px rgba(0,0,0,.5)}
+.pick .ph input{flex:1 1 220px;min-width:160px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--fg);font:inherit}
+.annbtn{position:fixed;z-index:80;height:30px;padding:0 14px;border-radius:999px;border:0;background:var(--green);color:#000;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tune .hint{margin:0 0 .7rem;color:var(--muted);font-size:12.5px;line-height:1.35}
+.pick{position:fixed;left:16px;right:282px;bottom:16px;z-index:70;max-height:50vh;display:flex;flex-direction:column;overflow:hidden;padding:12px 14px;border-radius:20px;background:rgba(10,10,10,.9);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 24px rgba(0,0,0,.35);font-size:13px;line-height:1.3}
+.mtoast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:90;max-width:min(90vw,520px);padding:9px 16px;border-radius:999px;background:rgba(10,10,10,.94);color:var(--fg);font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.pick .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;color:var(--muted)}
+.pick .ph b{color:var(--fg);font-weight:600}
+.pick .ph .fl{flex:1;height:auto;position:static}
+.pick .ph button{height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;cursor:pointer}
+.pick .ph button:hover{border-color:var(--fg)}
+.pick .ph .mk{background:var(--green);border-color:var(--green);color:#000;font-weight:600}
+.pick .ph .mk:disabled{background:none;border-color:var(--line);color:var(--muted);font-weight:400;cursor:default}
+.pick .pw{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding:0 0 4px;scrollbar-width:thin}
+.pick .wc{flex:none;height:26px;padding:0 11px 0 22px;position:relative;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.pick .wc::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;border:1.5px solid var(--muted);box-sizing:border-box}
+.pick .wc.done::before{background:var(--green);border-color:var(--green)}
+.pick .wc:hover{color:var(--fg);border-color:var(--fg)}
+.pick .wc.on{background:var(--fg);color:#000;border-color:var(--fg)}
+.pick .pk-top{flex:none}
+.pick .psel{display:flex;gap:8px;align-items:center;min-height:18px;margin:0 0 8px}
+.pick .psel .hint{color:var(--muted);font-size:13px}
+.pick .sc{position:relative;width:86px;height:64px;border-radius:10px;overflow:hidden;background:#000;flex:none;outline:2px solid var(--green);outline-offset:-2px}
+.pick .sc{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.pick .sc .zb{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 3px;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .12s}
+.pick .sc:hover .zb{opacity:1}
+.pick .sc .zb button{width:18px;height:18px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;transform:scaleX(-1)}
+.pick .sc .zb button.up{transform:none}
+.pick .sc .zb button:disabled{opacity:.3;cursor:default}
+.pick .sc .zb button svg{width:12px;height:12px;display:block}
+.pick .sc .zb span{font:600 11px/1 system-ui,sans-serif;color:#fff}
+.pick .sc video{pointer-events:none;-webkit-user-drag:none}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+.pick .sc.drag{opacity:.85;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:none}
+.pick .sc.ins-l::after,.pick .sc.ins-r::after{content:'';position:absolute;top:0;bottom:0;width:4px;background:#fff;z-index:2}
+.pick .sc.ins-l::after{left:0}
+.pick .sc.ins-r::after{right:0}
+.pick .sc video{width:100%;height:100%;object-fit:cover;display:block}
+.pick .xb,.pick .tp button{display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:inherit}
+.pick .sc .xb{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff}
+.pick .xb svg,.pick .tp svg{width:12px;height:12px;display:block}
+.pick .pp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;margin:0 0 10px;padding:4px 8px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:text}
+.pick .pp:focus-within{border-color:var(--fg)}
+.pick .tp{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 12px;border-radius:999px;background:#0b0b0b;color:var(--fg);font-size:14px;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
+.pick .tp button{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.12)}
+.pick .tp button:hover{background:rgba(255,255,255,.28)}
+.pick .pi{flex:1 1 180px;min-width:140px;height:28px;padding:0 4px;border:0;background:none;color:var(--fg);font:inherit;font-size:14px}
+.pick .pi:focus{outline:none}
+.pick .psr{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.pick .psr .ps{flex:1;margin:0}
+.pick .chip{height:30px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;cursor:pointer}
+.pick .chip.on{background:var(--fg);color:#000;border-color:var(--fg)}
+.pick .ps{display:block;width:100%;height:34px;margin:0 0 10px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:14px}
+.pick .ps:focus{outline:none;border-color:var(--fg)}
+.pick .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px;grid-auto-rows:max-content;overflow:auto;min-height:0;flex:1;align-content:start}
+.pick .pc{position:relative;padding:0;border:0;border-radius:10px;background:#000;cursor:pointer;aspect-ratio:4/3;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .12s ease-out,opacity .12s ease-out}
+.pick .pc video,.pick .pc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pick .psr.lk{margin:0 0 10px}
+.pick .pc.sel{outline-color:var(--green)}
+.pick .pc:not(.sel){opacity:.72}
+.pick .pc:hover{opacity:1}
+.pick .pc i{position:absolute;left:5px;top:5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--green);color:#000;font:700 11px/18px system-ui,sans-serif;font-style:normal;text-align:center}
+.pick .pc u{position:absolute;right:5px;top:5px;max-width:calc(100% - 38px);padding:0 7px;height:18px;border-radius:9px;background:#ffb020;color:#000;font:600 10.5px/18px system-ui,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pc span{position:absolute;left:0;right:0;bottom:0;padding:10px 6px 3px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:10.5px;text-align:left}
+.tune{position:fixed;right:16px;bottom:16px;z-index:70;width:250px;padding:14px 16px 12px;border-radius:20px;background:rgba(10,10,10,.86);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 24px rgba(0,0,0,.35);font-size:13px;line-height:1.3}
+.tune h2{margin:0 0 .6rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tune label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:0 0 .55rem;color:var(--fg)}
+.tune output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tune input[type=range]{grid-column:1/-1;width:100%;margin:0;accent-color:var(--green)}
+.tune .row{display:flex;gap:8px;margin-top:.3rem}
+.tune button{flex:1;height:30px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;cursor:pointer}
+.tune button:hover{border-color:var(--fg)}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--green);z-index:50}
+.sp-gap{display:block}
+.sp-gap .omc-video{margin:0 auto;width:min(100%,640px)}
+.sp-gap .omc-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:22px;background:#000}
+.sp-vid figcaption,.sp-gap .omc-video figcaption{margin-top:.6rem;font-size:.85rem;color:var(--muted);text-align:center}
+.sp-end{display:flex;justify-content:center;padding:14vh 0 16vh}
+.totop{display:inline-flex;align-items:center;gap:.6rem;height:48px;padding:0 22px 0 24px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:1rem;cursor:pointer;transition:border-color .15s ease-out,transform .16s cubic-bezier(.23,1,.32,1)}
+.totop svg{display:block;width:20px;height:20px;flex:none}
+.totop:hover{border-color:var(--fg)}
+.totop:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sp p,.sp b,.sp-vid,.sp-gfx{transition:none}.hv{transition:none}}
+.hero{min-height:56vh;display:flex;flex-direction:column;justify-content:center;margin:0}
+.hero-hint{margin:2rem 0 0;color:var(--muted);font-size:.95rem}
+.hero h1{margin:0 0 .6rem;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;letter-spacing:-.04em}
+.hero-lead{margin:0;max-width:40rem;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.45;color:var(--fg);opacity:.85}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:18px;margin:3rem 0 1rem}
+.fc{position:relative;display:flex;flex-direction:column;gap:.45rem;min-height:11rem;padding:1.3rem 1.4rem 1.2rem;border:1px solid var(--cline);border-radius:24px;background:url(noise.png) 0 0/256px 256px,var(--box);color:var(--fg);text-decoration:none;transition:border-color .2s,transform .2s}
+.fc:hover{border-color:var(--fg);transform:translateY(-3px)}
+.fc-t{font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
+.fc-s{color:var(--muted);font-size:.95rem;line-height:1.45;max-width:20rem}
+.fc-a{margin-top:auto;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;transition:background .2s,color .2s}
+.fc:hover .fc-a{background:var(--fg);color:var(--bg)}
+.fc-a svg{display:block}
+body.in-retning .rback{float:right;margin-left:1rem}
+body.in-retning .count{margin:0 0 .7rem}
+body.in-retning .tabrow{margin-bottom:.9rem}
+body.in-retning .rhead{margin-bottom:.7rem}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:1.25rem;align-items:start;margin-top:1rem}
+.wld{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .55rem;padding:.1rem .65rem .1rem .55rem;border-radius:999px;background:#222;color:#ddd;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+.wld svg{display:block;flex:0 0 auto}
+.wlc{display:flex;flex-direction:column;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:28px;overflow:hidden}
+.wlc[hidden]{display:none}
+.wlc .yt{position:relative;display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
+.wlc .yt img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.wlc .yt:hover img{transform:scale(1.04)}
+.wlc .yt .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--green);color:#0b0b0b;display:grid;place-items:center;transition:transform .2s}
+.wlc .yt:hover .play{transform:scale(1.08)}
+.wlc iframe,.wlc video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:0;background:#000}
+.wlt{padding:1.1rem 1.3rem 1.3rem}
+.alt{margin:-.4rem 0 1rem}
+.alt a{font-size:.95rem;color:var(--fg);text-decoration-color:var(--green);text-underline-offset:3px}
+.ia-hint{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
+.ia{max-width:40rem}
+.ia .ip{margin:0 0 1.5rem;font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.45;letter-spacing:-.012em;color:var(--fg)}
+.ia .ih{margin:0 0 2.2rem;font-size:clamp(4rem,14vw,8.5rem);line-height:.95;letter-spacing:-.045em;font-weight:700}
+.ia .fx{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.ia .fx.in{opacity:1;transform:none}
+.hl{font:inherit;letter-spacing:inherit;color:inherit;background:rgba(124,255,90,.16);border:0;border-bottom:2px solid var(--green);border-radius:5px 5px 0 0;padding:0 .14em;margin:0 -.04em;cursor:pointer;transition:background .2s}
+.hl:hover,.hl.on{background:rgba(124,255,90,.34)}
+.ih .hl{color:var(--green);background:none;border-bottom-width:5px;border-radius:0;padding:0 .04em}
+.ih .hl:hover,.ih .hl.on{background:rgba(124,255,90,.16)}
+.ip-video{margin:3rem 0 1rem}
+.ia-kredit{font-size:.8rem;color:var(--muted)}
+.pop{position:absolute;z-index:60;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.55);max-width:calc(100vw - 20px)}
+.pop[hidden]{display:none}
+.pop-t{display:flex;flex-direction:column;gap:2px;padding:6px 12px 8px}
+.pop-t small{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pop-t strong{font-size:1.9rem;line-height:1.15;letter-spacing:-.02em;color:var(--green)}
+.pop-g{display:grid;gap:10px}
+.pop-g.n4{grid-template-columns:repeat(2,minmax(0,176px))}
+.pop-g.n3{grid-template-columns:repeat(3,minmax(0,136px))}
+.pop-g figure{margin:0}
+.pop-g video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#000}
+.pop-g figcaption{margin-top:5px;font-size:.82rem;color:var(--fg)}
+.pop-d{display:grid;place-items:center;gap:10px;padding:18px 34px 12px;min-width:170px}
+.pop-d small{font-size:.82rem;color:var(--fg)}
+.demo{width:64px;height:64px;background:var(--green)}
+.demo.rigid{border-radius:6px;animation:rig .9s ease-in-out infinite}
+.demo.elastisk{border-radius:50%;transform-origin:50% 100%;animation:ela 1.1s ease-in-out infinite}
+@keyframes rig{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes ela{0%,100%{transform:scale(1,1) translateY(0)}30%{transform:scale(1.35,.65) translateY(0)}60%{transform:scale(.8,1.25) translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.demo{animation:none}.ia .fx{opacity:1;transform:none}}
+@media (max-width:800px){.pop-g.n4{grid-template-columns:repeat(2,minmax(0,140px))}.pop-g.n3{grid-template-columns:repeat(3,minmax(0,100px))}}
+.wlg{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.wlt h3{margin:.2rem 0 .5rem;font-size:1.25rem}
+.wlt p{margin:.5rem 0;font-size:.97rem}
+
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+.bar button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:.35rem 1rem;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
+.bar[hidden]{display:none}
+.bar button:hover{border-color:var(--fg)}
+.bar button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);font-weight:700}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 1.2rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));padding:0;margin:0;list-style:none}
+.card[hidden],.grp[hidden]{display:none}
+.tips[hidden]{display:none}
+details.tips{margin:0 0 1.4rem}
+.tips>summary{cursor:pointer;font-weight:700;color:var(--fg)}
+.tips ul{margin:.9rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem}
+.tips li strong{color:var(--fg)}
+.retninger{margin:0 0 1.5rem}
+.retninger[hidden],.rhead[hidden]{display:none}
+.rtrack{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 0}
+.rtrack::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;font:inherit;text-align:left;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;min-height:clamp(430px,calc(100vh - 400px),680px);padding:0;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:28px;overflow:hidden;color:var(--fg);cursor:pointer;opacity:.3;transition:opacity .35s,border-color .2s}
+.rcard.on{opacity:1}
+.rcard:hover{border-color:var(--fg)}
+.rcard .thumb{aspect-ratio:auto;min-height:0;height:100%}
+.rcard .thumb.ph{font-size:2.2rem;letter-spacing:-.03em;background:radial-gradient(circle,#2a5a1e 1.6px,transparent 2.2px) 0 0/16px 16px,#050505}
+.rtabsbar{margin:0 0 14px}
+.rstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
+.rstage .rtrack{min-width:0}
+.rarrow{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s}
+.rarrow:hover{border-color:var(--fg);background:rgba(255,255,255,.06)}
+.rarrow svg{width:20px;height:20px;display:block}
+.rtabs{position:relative;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rtabs::-webkit-scrollbar{display:none}
+.rtabs button:first-child{margin-left:auto}
+.rtabs button:last-child{margin-right:auto}
+.rtabs button{flex:0 0 auto;font:inherit;font-size:.95rem;line-height:1.2;white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);padding:.5rem .95rem;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.rtabs button:hover{color:var(--fg)}
+.rtabs button[aria-selected=true]{color:#0b0b0b;background:var(--fg);font-weight:700}
+@media (max-width:800px){.rcard{grid-template-columns:1fr;min-height:0}.rcard .thumb{min-height:0;aspect-ratio:16/9;height:auto}.rstage{grid-template-columns:minmax(0,1fr)}.rarrow{display:none}}
+.rbody{display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:2rem 2.2rem}
+.rbody strong{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--fg)}
+.rbody .sum{color:var(--fg);opacity:.88;font-size:1.15rem;line-height:1.6}
+.rbody .rn{font-size:1rem;font-weight:700;margin-top:.4rem;color:var(--green)}
+.rhead{background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:28px;padding:1.1rem 1.5rem 1.2rem;margin:0 0 1.2rem}
+.rhead h2{margin:.4rem 0 .4rem;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.03em;color:var(--fg)}
+.rhead p{margin:.3rem 0;color:var(--fg);opacity:.85;max-width:44rem}
+.rhead b{color:var(--fg)}
+.rx{background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:22px;margin:0 0 1.8rem;overflow:hidden}
+.rx[hidden]{display:none}
+.rx>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.15rem;padding:1.1rem 3.2rem 1.1rem 1.5rem;position:relative;font-weight:700;font-size:1.15rem;color:var(--fg)}
+.rx>summary::-webkit-details-marker{display:none}
+.rx>summary small{font-weight:400;font-size:.9rem;color:var(--muted)}
+.rx>summary::after{content:"";position:absolute;right:1.4rem;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:rotate(45deg);transition:transform .25s}
+.rx[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+.rx-body{padding:0 1.5rem 1.6rem;display:grid;gap:1.6rem}
+.rx h4{margin:0 0 .6rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rx-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),640px));gap:1.6rem}
+.rx-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:14px}
+.rx-video{display:grid;gap:.4rem;max-width:640px}
+.rx-video h4{margin-bottom:.2rem}
+.rx-video p{margin:.4rem 0 0;font-size:.95rem;line-height:1.5;color:var(--fg);opacity:.9}
+.rx .yt{position:relative;display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:16/9;cursor:pointer;overflow:hidden;border-radius:14px}
+.rx .yt img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.rx .yt:hover img{transform:scale(1.04)}
+.rx .yt .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--green);color:#0b0b0b;display:grid;place-items:center;transition:transform .2s}
+.rx .yt:hover .play{transform:scale(1.08)}
+.rx-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.rx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.6rem 2rem}
+.rx ul{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.rx li{margin:0;display:flex;flex-direction:column;gap:.1rem;line-height:1.45}
+.rx li a{font-weight:700;color:var(--fg);text-decoration-color:var(--green);text-underline-offset:3px;width:fit-content}
+.rx li span{font-size:.92rem;color:var(--muted)}
+.rback{font:inherit;font-size:.95rem;background:none;border:1px solid var(--line);border-radius:999px;color:var(--fg);padding:.25rem .9rem;cursor:pointer}
+.rback:hover{border-color:var(--fg)}
+details.grp{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:0}
+.grp>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+.grp>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
+.grp .grid{margin:0 0 1.8rem}
+details.gsec{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0 0 1.2rem;margin:0}.gsec[hidden]{display:none}
+.gsec>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em;cursor:pointer}.gsec>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
+.gtxt{margin:0 0 1rem;max-width:62ch}.gempty{opacity:.7;margin:0 0 1rem}.gempty[hidden]{display:none}.gbar{margin:0 0 1.1rem}.gbar[hidden]{display:none}
+.card a{display:flex;flex-direction:column;height:100%;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:24px;overflow:hidden;color:var(--fg);text-decoration:none;transition:transform .2s,border-color .2s}
+.card a:hover{border-color:var(--fg);transform:translateY(-3px);color:var(--fg)}
+.thumb{position:relative;aspect-ratio:16/9;background:#050505;overflow:hidden}
+.thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.thumb.ph{display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:700;letter-spacing:-.01em}
+.nr{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.35);color:var(--fg);font-weight:700;font-size:.8rem;padding:.05rem .6rem;border-radius:999px}
+.cbody{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.15rem 1.25rem}
+.cbody strong{font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}
+.cbody .sum{color:var(--muted);font-size:.95rem;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:700;padding:.1rem .7rem;border-radius:999px;background:var(--tb,#222);color:var(--tc,#ddd);transition:transform .2s}
+.card a:hover .tag{transform:rotate(-3deg)}
+main [style*="236fa1"],main [style*="#236fa1"]{color:var(--fg)!important}
+.t-ai{--tb:#330000;--tc:#ff9a00}.t-ps{--tb:#001e36;--tc:#31a8ff}.t-id{--tb:#49021f;--tc:#ff4d7a}.t-ae{--tb:#00005b;--tc:#9999ff}
+.t-bl{--tb:#3a1d00;--tc:#ff8a1f}.t-lb{--tb:#06301a;--tc:#5fe08e}.t-lm{--tb:#06263b;--tc:#6cc3ff}.t-lo{--tb:#3b0b2a;--tc:#ff7ad1}
+.gstart{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.4rem;padding:1rem 1.2rem;border:1px solid var(--green);border-radius:14px;text-decoration:none;color:inherit}
+.gstart:hover{background:rgba(120,255,110,.07)}.gstart strong{display:block;color:var(--green)}.gstart span{opacity:.8}
+.t-fg{--tb:#24103f;--tc:#c29bff}.t-pr{--tb:#062b3e;--tc:#4fc0f5}.t-p5{--tb:#3d0b1c;--tc:#ff5c8a}.t-ai2{--tb:#33250a;--tc:#e8b84f}
+footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="index.html" class="brand">Creative Craft</a><nav aria-label="Hovedmenu"><a href="opgaver.html" aria-current="page">Opgaver</a><a href="creative-craft-watchlist.html">Watchlist</a><a href="vaerktoejer.html">Værktøjer</a><a href="ressourcer.html">Ressourcer</a></nav></div></header>
+<main>
+<style>
+.nedt{min-height:56vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.3rem;padding:1rem 0 3rem}
+.nedt[hidden]{display:none}
+.nedt h1{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0;max-width:44ch}
+.nedt .tid{display:flex;flex-wrap:wrap;gap:.6rem clamp(1.2rem,3vw,2.4rem)}
+.nedt .tid div{display:flex;align-items:baseline;gap:.4rem;color:var(--muted);font-size:1rem}
+.nedt .tid b{color:var(--fg);font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.nedt p{color:var(--muted);margin:0;max-width:34rem}
+.nedt .ven{position:relative;margin:0 0 .4rem;width:min(320px,100%)}
+.nedt .ven video{width:100%;height:auto;border-radius:14px;display:block}
+.nedt .ven figcaption{margin-top:.6rem;color:var(--fg);font-weight:500;line-height:1.35}
+.nedt .ven-x{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;transition:background .15s}
+.nedt .ven-x:hover{background:rgba(0,0,0,.8)}
+</style>
+<section class="nedt" id="nedt"><figure class="ven" id="ven"><video src="img/ferie.mp4" autoplay muted loop playsinline aria-hidden="true"></video><button type="button" class="ven-x" id="ven-x" aria-label="Luk billedet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><figcaption>Ah nej nej du, husk at holde lidt ferie</figcaption></figure><h1>Opgaverne åbner mandag den 4.&nbsp;januar kl.&nbsp;10:00</h1><div class="tid" role="timer" aria-label="Tid til opgaverne åbner"><div><b id="nd">0</b><span id="ud">dage</span></div><div><b id="nh">0</b><span id="uh">timer</span></div><div><b id="nm">0</b><span id="um">minutter</span></div><div><b id="ns">0</b><span id="us">sekunder</span></div></div><p id="nmsg">Indtil da kan du læse forsiden, se videoerne under Watchlist og kigge i Værktøjer og Ressourcer.</p></section><div id="opg" hidden><h1 class="vh">Opgaver</h1><div class="tabrow"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="1" data-key="uge-1" data-intro="Alle opgaverne i denne uge går ud på at lave plakater, og du laver to af dem. Plakaterne skal være i portrait (stående) og leveres, så de er klar til print. Derudover er der særlige krav til hver opgave, som du kan læse på opgavesiden." aria-selected="true">Uge 1 <span class="n">(9)</span></button><button type="button" role="tab" data-tab="2" data-key="uge-2" data-intro="Uge 2 er delt op i retninger. Vælg en og bliv dygtigere inden for den. Du laver noget selv og viser, hvordan du har gjort: en kort video eller en lille demo for de andre. Der er ikke krav om print." aria-selected="false">Uge 2 <span class="n">(7)</span></button><button type="button" role="tab" data-tab="game" data-key="game" data-intro="Opgaver til dig, der læser på Game-linjen." aria-selected="false">Game <span class="n">(6)</span></button></div><div class="omo"><button type="button" class="omo-b" id="omo-b" aria-expanded="false" aria-controls="omo-p"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle cx="12" cy="7.75" r=".6" fill="currentColor"/></svg><span>Om opgaverne</span></button><div class="omo-p" id="omo-p" role="region" aria-label="Om opgaverne" hidden><p>De to uger (uge 1 og 2 i 2027) handler om at bruge tiden på at nørde i dybden og lege med det kreative, have det sjovt og lære noget undervejs.</p></div></div></div><p class="intro" id="intro">Alle opgaverne i denne uge går ud på at lave plakater, og du laver to af dem. Plakaterne skal være i portrait (stående) og leveres, så de er klar til print. Derudover er der særlige krav til hver opgave, som du kan læse på opgavesiden.</p><details class="tips" id="tips"><summary>Tips til alle plakater</summary><ul><li><strong>Motiv.</strong> Vælg ét tydeligt motiv. Kan du ikke sige, hvad plakaten viser, på én sætning, er den ikke klar endnu.</li><li><strong>Budskab.</strong> Hvad skal den, der ser plakaten, forstå eller føle? Skriv det ned, før du går i gang, og spørg dig selv undervejs, om hver ting hjælper budskabet.</li><li><strong>Hierarki.</strong> Bestem, hvad man ser først, næst og sidst. Brug størrelse, kontrast og placering. Hvis alt er stort, er intet stort.</li><li><strong>Fjern støj.</strong> Tag alt væk, der ikke tjener motiv og budskab. Er du i tvivl om et element, så slå det fra og se, om plakaten bliver bedre.</li><li><strong>Visuel balance.</strong> Fordel vægten (størrelse, farve, mørke former), så plakaten hverken tipper til den ene side eller føles tom. Balance kan være symmetri, men også bevidst ubalance.</li><li><strong>Layout og grid.</strong> Hold dig til margenerne og et simpelt grid, og ret elementer ind efter hinanden. Brud gerne griddet, men gør det bevidst.</li><li><strong>Whitespace.</strong> Tom plads er ikke spild. Den giver ro og får det vigtigste til at stå frem.</li><li><strong>Typografi.</strong> Brug højst to skrifttyper og tydelige forskelle i størrelse og vægt. Teksten skal kunne læses på afstand, og de store ord skal have øje for afstanden mellem bogstaverne.</li><li><strong>Farver.</strong> Begræns paletten til 2-4 farver, og sørg for kontrast mellem tekst og baggrund. Tjek i gråtoner, om hierarkiet stadig kan ses.</li><li><strong>Tjek på afstand.</strong> Zoom ud eller træd tre skridt tilbage. Kan du stadig se motiv og budskab på tre sekunder? Print gerne en prøve i mindre størrelse.</li><li><strong>Før du afleverer.</strong> Tjek A3 stående, 10 mm margen, 300 dpi, tekst der er stor nok i printstørrelse, og at farverne ikke ændrede sig meget i CMYK.</li><li><strong>Skitser og proces.</strong> Lav flere hurtige skitser, før du vælger, og tag skærmbilleder undervejs. Du skal bruge dem som billeder af din proces.</li></ul></details><div class="bar" id="bar" role="group" aria-label="Filtrér efter program"></div><div class="retninger" id="retninger" hidden><nav class="rtabsbar" aria-label="Vælg retning"><div class="rtabs" id="rdots" role="tablist"></div></nav><div class="rstage"><button type="button" class="rarrow" id="rprev" aria-label="Forrige retning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.75 5.5 7.25 12l6.5 6.5"/></svg></button><div class="rtrack" id="rtrack" role="group" aria-roledescription="karrusel" aria-label="Retninger i uge 2"><button type="button" class="rcard" data-emne="Layout og print"><div class="thumb"><video src="retninger/layout-og-print.mp4" poster="img/brochure-folder.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Layout og print</strong><span class="sum">Typografi, grid og opsætning til print. Du kan fx sætte et magasinopslag eller en folder, hvor tekst og billeder følger et fast grid, så det hele føles gennemtænkt.</span><span class="rn">2 opgaver &rarr;</span></span></button><button type="button" class="rcard" data-emne="Motion"><div class="thumb"><video src="retninger/motion.mp4" poster="img/spotify-canvas.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Motion</strong><span class="sum">Bevægelse, timing og rytme. Du kan fx lave et ur, der går amok, en Spotify Canvas, et sæt animerede ikoner eller en kort reel, hvor grafikken får liv.</span><span class="rn">4 opgaver &rarr;</span></span></button><button type="button" class="rcard" data-emne="Video"><div class="thumb"><video src="retninger/video.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Video</strong><span class="sum">Film og klip. Du kan fx lave en serie shorts om livet som studerende eller et lille videoportræt af en person og klippe det med rytme, lyd og en tydelig historie.</span><span class="rn">2 opgaver &rarr;</span></span></button><button type="button" class="rcard" data-emne="Foto"><div class="thumb"><video src="retninger/foto.mp4" poster="img/alternate-mood.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Foto</strong><span class="sum">Fotografi og billedbehandling. Du kan fx tage ét billede og skabe fire vidt forskellige stemninger med lys, farve og effekter i Lightroom og Photoshop.</span><span class="rn">1 opgave &rarr;</span></span></button><button type="button" class="rcard" data-emne="Fysiske produkter og 3D"><div class="thumb"><video src="retninger/fysiske-produkter-og-3d.mp4" poster="img/beer-labels.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Fysiske produkter og 3D</strong><span class="sum">Design, der skal sidde på noget. Du kan fx lave ølmærkater eller unikke kort og vise dem som 3D-mockups i Adobe Dimension eller i Blender og Spline.</span><span class="rn">2 opgaver &rarr;</span></span></button><button type="button" class="rcard" data-emne="Creative coding"><div class="thumb"><video src="retninger/creative-coding.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Creative coding</strong><span class="sum">Kode som designværktøj i Processing eller p5.js. Du kan fx lave en plakat, der aldrig bliver ens, typografi der reagerer på lyd eller kamera, eller data, der bliver til et mønster. En AI kan hjælpe dig med at bygge dine egne værktøjer, og fantasien sætter næsten de eneste grænser.</span><span class="rn">3 opgaver &rarr;</span></span></button><button type="button" class="rcard" data-emne="Visual Identity"><div class="thumb"><video src="retninger/visual-identity.mp4" poster="img/visual-identity-fortuna-hjorring.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><span class="rbody"><strong>Visual Identity</strong><span class="sum">Et nyt udtryk til en afsender: logo, farver, typografi og eksempler på brug. Du vælger mellem Fortuna Hjørring, Merkur Andelskasse og branding af den kreative sektion her på EAAA.</span><span class="rn">3 opgaver &rarr;</span></span></button></div><button type="button" class="rarrow" id="rnext" aria-label="Næste retning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.25 5.5 16.75 12l-6.5 6.5"/></svg></button></div></div><div class="rhead" id="rhead" hidden><button type="button" class="rback">&larr; Alle retninger</button><h2></h2><p class="rlead"></p><div class="rmeta"><p><b>Resultat:</b> <span class="rres"></span></p><p><b>Proces:</b> <span class="rpro"></span></p></div></div><p class="count" id="count" aria-live="polite"></p><ul class="grid"><li class="card" data-uge="1" data-group="Illustrator"><a href="typo-plakat.html"><div class="thumb"><img src="img/typo-plakat.webp" alt="" loading="lazy"><span class="nr">01</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Typo/Grafisk Plakat</strong><span class="sum">Typografibåret A3-plakat om kreativitet, design og craft, lavet i Illustrator.</span></div></a></li><li class="card" data-uge="1" data-group="Illustrator"><a href="custom-type.html"><div class="thumb"><img src="img/custom-type.webp" alt="" loading="lazy"><span class="nr">02</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Custom Type</strong><span class="sum">Ét bogstav fra ordet CRAFT med et kreativt udtryk og effekter, lavet med de værktøjer, du selv vælger, og printet i A3.</span></div></a></li><li class="card" data-uge="1" data-group="Illustrator"><a href="retro-travel-poster.html"><div class="thumb"><img src="img/retro-travel-poster.webp" alt="" loading="lazy"><span class="nr">03</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Retro Rejseplakat</strong><span class="sum">Plakat over et rigtigt eller fiktivt sted i retro rejseplakat-stil: flade former, få farver og stor typografi.</span></div></a></li><li class="card" data-uge="1" data-group="Illustrator|Figma"><a href="bauhaus-plakat.html"><div class="thumb"><img src="img/bauhaus-plakat.webp" alt="" loading="lazy"><span class="nr">04</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> <span class="tag t-fg">Figma</span> </span><strong>Bauhaus-plakat</strong><span class="sum">Plakat bygget kun af geometriske former, i Bauhaus-ånd, med mindst 5 egne former lavet med boolean operations, sat op i et grid med en systematisk farvepalette.</span></div></a></li><li class="card" data-uge="1" data-group="Illustrator|Photoshop"><a href="festival-plakat.html"><div class="thumb"><img src="img/festival-plakat.webp" alt="" loading="lazy"><span class="nr">05</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> <span class="tag t-ps">Photoshop</span> </span><strong>Festival Plakat</strong><span class="sum">Festivalplakat i Illustrator og Photoshop i stil med Roskilde, Sónar, Primavera Sound eller Coachella, med artister i tre tiers og et grid.</span></div></a></li><li class="card" data-uge="1" data-group="Illustrator|Photoshop"><a href="book-cover.html"><div class="thumb"><img src="img/book-cover.webp" alt="" loading="lazy"><span class="nr">06</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> <span class="tag t-ps">Photoshop</span> </span><strong>Book Cover</strong><span class="sum">Design forsiden til din yndlingsbog, vis den på en bogmockup med tone-i-tone baggrund og styret belysning, og sæt den som en A3-plakat med masser af whitespace.</span></div></a></li><li class="card" data-uge="2" data-group="Fysiske produkter og 3D"><a href="beer-labels.html"><div class="thumb"><img src="img/beer-labels.webp" alt="" loading="lazy"><span class="nr">01</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Beer Labels</strong><span class="sum">Tre øl-labels med visuel konsistens til Carlsberg, TO ØL eller Anarkist, vist som flade designs og mockups i Adobe Dimension.</span></div></a></li><li class="card" data-uge="1" data-group="Photoshop"><a href="double-exposure.html"><div class="thumb"><img src="img/double-exposure.webp" alt="" loading="lazy"><span class="nr">07</span></div><div class="cbody"><span class="tags"><span class="tag t-ps">Photoshop</span> </span><strong>Double Exposure</strong><span class="sum">Game- eller movie-poster i Photoshop med double exposure-effekt, titel og undertitel.</span></div></a></li><li class="card" data-uge="2" data-group="Layout og print"><a href="laengsel-magasin.html"><div class="thumb"><img src="img/laengsel-magasin.webp" alt="" loading="lazy"><span class="nr">02</span></div><div class="cbody"><span class="tags"><span class="tag t-id">InDesign</span> </span><strong>Længsel – en illustreret artikel i et magasin</strong><span class="sum">Magasinopslag i InDesign med overskrift, illustrationer, manchet og forfatternavn, klar til print.</span></div></a></li><li class="card" data-uge="2" data-group="Layout og print"><a href="brochure-folder.html"><div class="thumb"><img src="img/brochure-folder.webp" alt="" loading="lazy"><span class="nr">03</span></div><div class="cbody"><span class="tags"><span class="tag t-id">InDesign</span> </span><strong>Brochure/folder/pamplet</strong><span class="sum">3-delt A4-folder i InDesign til yogastudiet De 7 Chakra, Portal Jam eller padelklubben I❤️Padel.</span></div></a></li><li class="card" data-uge="1" data-group="Photoshop"><a href="surrealistisk-collage.html"><div class="thumb"><img src="img/surrealistisk-collage.webp" alt="" loading="lazy"><span class="nr">08</span></div><div class="cbody"><span class="tags"><span class="tag t-ps">Photoshop</span> </span><strong>Surrealistisk Collage</strong><span class="sum">Surrealistisk A3-collage i Photoshop, der fortæller en sjov historie i motiv og perspektiv, med visuelt hierarki og balance.</span></div></a></li><li class="card" data-uge="2" data-group="Motion"><a href="crazy-clock.html"><div class="thumb"><img src="img/crazy-clock.webp" alt="" loading="lazy"><span class="nr">04</span></div><div class="cbody"><span class="tags"><span class="tag t-ae">After Effects</span> </span><strong>Crazy Clock – Morphing Clock Animation</strong><span class="sum">12-sekunders seamless loop af et skørt ur, 1080x1080, hvor designet morpher for hvert sekund.</span></div></a></li><li class="card" data-uge="1" data-group="Photoshop"><a href="risograph-plakat.html"><div class="thumb"><img src="img/risograph-plakat.webp" alt="" loading="lazy"><span class="nr">09</span></div><div class="cbody"><span class="tags"><span class="tag t-ps">Photoshop</span> </span><strong>Risograph-plakat</strong><span class="sum">Plakat med to-tre farver, grain og let forskudte farvelag, så den ligner et risograf-print.</span></div></a></li><li class="card" data-uge="2" data-group="Visual Identity"><a href="visual-identity-fortuna-hjorring.html"><div class="thumb"><img src="img/visual-identity-fortuna-hjorring.webp" alt="" loading="lazy"><span class="nr">05</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Visual Identity: Fortuna Hjørring</strong><span class="sum">Nyt logo og visuel identitet til fodboldklubben Fortuna Hjørring, med responsive varianter, skitser og mockups.</span></div></a></li><li class="card" data-uge="2" data-group="Visual Identity"><a href="visual-identity-merkur-andelskasse.html"><div class="thumb"><img src="img/visual-identity-merkur-andelskasse.webp" alt="" loading="lazy"><span class="nr">06</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Visual Identity: Merkur Andelskasse</strong><span class="sum">Nyt logo og visuel identitet til Merkur Andelskasse, med responsive varianter, skitser og mockups.</span></div></a></li><li class="card" data-uge="2" data-group="Visual Identity"><a href="visual-identity-eaaa-kreative-sektion.html"><div class="thumb"><img src="img/visual-identity-eaaa-kreative-sektion.webp" alt="" loading="lazy"><span class="nr">07</span></div><div class="cbody"><span class="tags"><span class="tag t-ai">Illustrator</span> </span><strong>Visual Identity: Kreativ sektion på EAAA</strong><span class="sum">Branding af den kreative sektion på etage 3 og 4 på EAAA: logo og visuel identitet, der kan bruges på etagerne. Mere info følger.</span></div></a></li><li class="card" data-uge="2" data-group="Motion"><a href="spotify-canvas.html"><div class="thumb"><img src="img/spotify-canvas.webp" alt="" loading="lazy"><span class="nr">08</span></div><div class="cbody"><span class="tags"><span class="tag t-ae">After Effects</span> </span><strong>Spotify Canvas – Looping Visual for a Track</strong><span class="sum">3–8 sekunders seamless loop i After Effects, 1080x1920, der matcher en kunstners æstetik.</span></div></a></li><li class="card" data-uge="2" data-group="Fysiske produkter og 3D"><a href="unikke-kort.html"><div class="thumb ph">Creative Craft<span class="nr">09</span></div><div class="cbody"><span class="tags"><span class="tag ">Dimension</span> </span><strong>Unikke kort</strong><span class="sum">Et sæt kort (fx spillekort eller tarot) med et gennemgående, konceptuelt visuelt system, vist som 3D-mockup i Adobe Dimension.</span></div></a></li><li class="card" data-uge="2" data-group="Motion"><a href="project-reel.html"><div class="thumb"><img src="img/project-reel.webp" alt="" loading="lazy"><span class="nr">10</span></div><div class="cbody"><span class="tags"><span class="tag t-ae">After Effects</span> </span><strong>Project Reel – 15-Second Personal Showcase</strong><span class="sum">15-sekunders personligt reel med mindst tre tidligere projekter, som én samlet fortælling.</span></div></a></li><li class="card" data-uge="2" data-group="Motion"><a href="animeret-ikonsaet.html"><div class="thumb ph">Creative Craft<span class="nr">11</span></div><div class="cbody"><span class="tags"><span class="tag ">Jitter</span> <span class="tag t-ae">After Effects</span> </span><strong>Animeret ikonsæt</strong><span class="sum">Et sæt ikoner i samme stil, hvor hvert ikon får en lille animation med fælles timing og bevægelsessprog.</span></div></a></li><li class="card" data-uge="2" data-group="Creative coding"><a href="generativ-plakat-processing.html"><div class="thumb ph">Creative Craft<span class="nr">12</span></div><div class="cbody"><span class="tags"><span class="tag t-pr">Processing</span> <span class="tag t-p5">p5.js</span> </span><strong>Generativ plakat i Processing</strong><span class="sum">Skriv et lille program, der tegner en plakat ud fra regler og tilfældighed, og vælg de bedste udgaver.</span></div></a></li><li class="card" data-uge="2" data-group="Creative coding"><a href="data-der-bevaeger-udtrykket.html"><div class="thumb ph">Creative Craft<span class="nr">13</span></div><div class="cbody"><span class="tags"><span class="tag t-pr">Processing</span> <span class="tag t-p5">p5.js</span> </span><strong>Data der bevæger udtrykket</strong><span class="sum">Et interaktivt værk, hvor mus, lyd, tid eller åbne data styrer form, farve og bevægelse.</span></div></a></li><li class="card" data-uge="2" data-group="Creative coding"><a href="vibe-coding-dit-eget-vaerktoej.html"><div class="thumb ph">Creative Craft<span class="nr">14</span></div><div class="cbody"><span class="tags"><span class="tag t-ai2">AI</span> </span><strong>Vibe coding dit eget værktøj</strong><span class="sum">Brug en AI til at bygge et lille værktøj, der skaber et unikt udtryk, og lav resultater med det.</span></div></a></li><li class="card" data-uge="2" data-group="Video"><a href="video-livet-som-kreativ.html"><div class="thumb ph">Creative Craft<span class="nr">15</span></div><div class="cbody"><strong>Livet som kreativ</strong><span class="sum">En serie shorts eller en kort video om livet som multimediedesign-studerende, med en fortælling, et budskab og filmiske virkemidler.</span></div></a></li><li class="card" data-uge="2" data-group="Video"><a href="video-portraet.html"><div class="thumb ph">Creative Craft<span class="nr">16</span></div><div class="cbody"><strong>Videoportræt</strong><span class="sum">Et lille videoportræt af en person, med en fortælling, et budskab og filmiske virkemidler.</span></div></a></li><li class="card" data-uge="2" data-group="Foto"><a href="alternate-mood.html"><div class="thumb"><img src="img/alternate-mood.webp" alt="" loading="lazy"><span class="nr">17</span></div><div class="cbody"><span class="tags"><span class="tag t-ps">Photoshop</span> </span><strong>Alternate Mood</strong><span class="sum">Fire tydeligt forskellige stemninger ud fra ét grundbillede, med lys, farve og effekter i Lightroom og Photoshop.</span></div></a></li></ul><details class="gsec" data-uge="game" data-gu="1" open hidden><summary>Uge 1 <span class="n gcount">(6)</span></summary><p class="gtxt">Alle opgaverne i uge 1 handler om at modellere i Blender. Vælg en opgave, der passer til dit niveau, og start med at se introvideoen.</p><a class="gstart" href="intro-til-blender-dagene.html"><div><strong>Start her: Intro til Blender-dagene</strong><span>Alle starter her: se videoen, inden du vælger en Blender-opgave.</span></div><span aria-hidden="true">&rarr;</span></a><p class="gempty" hidden>Opgaverne til Game, uge 1, kommer snart.</p><div class="bar gbar" role="group" aria-label="Filtrér opgaverne i denne uge"></div><ul class="grid"><li class="card" data-uge="game" data-group="Begynder"><a href="asset-design-donut.html"><div class="thumb"><img src="img/asset-design-donut.webp" alt="" loading="lazy"><span class="nr">01</span></div><div class="cbody"><span class="tags"><span class="tag t-lb">Begynder</span> </span><strong>Asset design - Donut</strong><span class="sum">I denne opgave følger du Blender Gurus legendariske guide og modellerer din egen donut. Gør den personlig, så den siger noget om dig.</span></div></a></li><li class="card" data-uge="game" data-group="Begynder"><a href="taarn-af-klodser.html"><div class="thumb"><img src="img/taarn-af-klodser.webp" alt="" loading="lazy"><span class="nr">02</span></div><div class="cbody"><span class="tags"><span class="tag t-lb">Begynder</span> </span><strong>Tårn af Klodser</strong><span class="sum">Din første opgave i Blender: lær det helt basale og byg et tårn af klodser i et legeområde, set fra en myres perspektiv.</span></div></a></li><li class="card" data-uge="game" data-group="Middel"><a href="lowpoly-braend.html"><div class="thumb"><img src="img/lowpoly-braend.webp" alt="" loading="lazy"><span class="nr">03</span></div><div class="cbody"><span class="tags"><span class="tag t-lm">Middel</span> </span><strong>Lowpoly Brønd</strong><span class="sum">Modellér en lowpoly brønd trin for trin i en guide delt i fem dele. Til dig, der allerede har lavet en begynderopgave.</span></div></a></li><li class="card" data-uge="game" data-group="Middel|Øvet"><a href="lowpoly-character.html"><div class="thumb"><img src="img/lowpoly-character.webp" alt="" loading="lazy"><span class="nr">04</span></div><div class="cbody"><span class="tags"><span class="tag t-lm">Middel</span> <span class="tag t-lo">Øvet</span> </span><strong>Lowpoly Character</strong><span class="sum">Modellér en lowpoly karakter: følg en tutorial og lav dit eget take (Middel), eller design din egen karakter fra skitse til 3D-model (Øvet).</span></div></a></li><li class="card" data-uge="game" data-group="Middel|Øvet"><a href="isometrisk-rum-blender.html"><div class="thumb"><img src="img/isometrisk-rum-blender.webp" alt="" loading="lazy"><span class="nr">05</span></div><div class="cbody"><span class="tags"><span class="tag t-lm">Middel</span> <span class="tag t-lo">Øvet</span> </span><strong>Isometrisk rum</strong><span class="sum">Modellér et isometrisk rum, der er designet til en bestemt person. Følg en guide (Middel) eller design rummet selv fra en skitse (Øvet).</span></div></a></li><li class="card" data-uge="game" data-group="Øvet"><a href="surrealistisk-environment.html"><div class="thumb"><img src="img/surrealistisk-environment.webp" alt="" loading="lazy"><span class="nr">06</span></div><div class="cbody"><span class="tags"><span class="tag t-lo">Øvet</span> </span><strong>Surrealistisk Environment</strong><span class="sum">Design og modellér et drømmeagtigt, overraskende og ulogisk surrealistisk environment i Blender.</span></div></a></li></ul></details><details class="gsec" data-uge="game" data-gu="2" open hidden><summary>Uge 2 <span class="n gcount">(0)</span></summary><p class="gempty">Opgaverne til Game, uge 2, kommer snart.</p><div class="bar gbar" role="group" aria-label="Filtrér opgaverne i denne uge"></div><ul class="grid"></ul></details><div id="rextras"><details class="rx" data-emne="Layout og print" hidden><summary><span>Værktøjer og inspiration</span><small>InDesign, Affinity, Scribus</small></summary><div class="rx-body"><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.adobe.com/products/indesign.html" target="_blank" rel="noopener">InDesign</a><span>Standard til magasiner, foldere og rapporter.</span></li><li><a href="https://www.affinity.studio/" target="_blank" rel="noopener">Affinity</a><span>Gratis alternativ med mastersider og PDF-eksport.</span></li><li><a href="https://www.scribus.net/" target="_blank" rel="noopener">Scribus</a><span>Gratis og open source, med CMYK til tryk.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="ressourcer.html">Skrifttyper, fotos og mockups</a><span>Samlet på siden Ressourcer.</span></li></ul></section></div></div></details><details class="rx" data-emne="Motion" hidden><summary><span>Værktøjer og inspiration</span><small>After Effects, Jitter, Figma Motion</small></summary><div class="rx-body"><div class="rx-vids"><div class="rx-video"><h4>Start her</h4><button type="button" class="yt" data-id="DDQZwA7_zbE" aria-label="Afspil: Creating Your First Animation | Jitter"><img src="https://i.ytimg.com/vi/DDQZwA7_zbE/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6.5v11l9-5.5z" fill="currentColor"/></svg></span></button><p><strong>Creating Your First Animation | Jitter</strong><br>Jitters egen gennemgang af, hvordan du laver din første animation. En god start, uanset hvilket program du ender med at bruge.</p></div><div class="rx-video"><h4>Inspiration</h4><video src="video/mojapoly.mp4" controls preload="metadata" playsinline></video><p><strong>mojapoly: animation med teksturer</strong><br>Fra Martins watchlist: dele af processen bag små, interessante animationer med teksturer. Flere stories med proces og output ligger på Instagram-profilen @mojapoly.</p></div></div><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.adobe.com/products/aftereffects.html" target="_blank" rel="noopener">After Effects</a><span>Branchestandarden med tidslinje, keyframes og effekter.</span></li><li><a href="https://jitter.video/" target="_blank" rel="noopener">Jitter</a><span>Motion design i browseren med presets og import fra Figma. God til ikoner og korte loops.</span></li><li><a href="https://www.figma.com/motion/" target="_blank" rel="noopener">Figma Motion</a><span>En tidslinje direkte på Figma-lærredet (åben beta siden juni 2026), med presets og eksport til MP4, GIF, WEBM og animeret SVG. Nogle funktioner kræver en betalt plads.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="https://help.jitter.video/en/articles/6498637-find-jitter-tutorials-guides-and-resources" target="_blank" rel="noopener">Jitter: tutorials og guides</a><span>Videoer, artikler og skabeloner til at lære Jitter.</span></li><li><a href="https://jitter.video/templates/" target="_blank" rel="noopener">Jitters skabeloner</a><span>Se, hvordan andre bygger korte animationer.</span></li></ul></section><section><h4>Personer at følge</h4><ul><li><a href="https://www.youtube.com/@Jitter" target="_blank" rel="noopener">Jitter (YouTube)</a><span>Tips og tutorials fra værktøjets eget team.</span></li><li><a href="https://www.instagram.com/mojapoly/" target="_blank" rel="noopener">mojapoly (Instagram)</a><span>Små animationer med teksturer. Se proces og output i stories.</span></li><li><a href="https://www.instagram.com/tony.babel/" target="_blank" rel="noopener">Tony Babel (Instagram)</a><span>Loopende animationer til digitale produkter, inspireret af gamle tegnefilm. Relevant for ikonsættet.</span></li><li><a href="https://www.instagram.com/mikeydowdle/" target="_blank" rel="noopener">Mikey Dowdle (Instagram)</a><span>Motion designer hos Art&amp;Graft i London med charmerende 3D-animation.</span></li><li><a href="https://www.instagram.com/therustedpixel/" target="_blank" rel="noopener">The Rusted Pixel (Instagram)</a><span>Paul McMahon, 3D-designer fra Irland, med dristige farver og atmosfære.</span></li></ul></section></div></div></details><details class="rx" data-emne="Video" hidden><summary><span>Værktøjer og inspiration</span><small>DaVinci Resolve, Premiere Pro</small></summary><div class="rx-body"><div class="rx-video"><h4>Start her</h4><button type="button" class="yt" data-id="RgIGYmUfd7U" aria-label="Afspil: Storytelling via video"><img src="https://i.ytimg.com/vi/RgIGYmUfd7U/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6.5v11l9-5.5z" fill="currentColor"/></svg></span></button><p><strong>Storytelling via video</strong><br>Fra Martins watchlist: hvordan en historie bliver båret af video.</p></div><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a><span>Gratis til klip, lyd og farve.</span></li><li><a href="https://www.adobe.com/products/premiere-pro.html" target="_blank" rel="noopener">Premiere Pro</a><span>Adobes klipprogram.</span></li></ul></section><section><h4>Personer at følge</h4><ul><li><a href="https://ritualer.tv/" target="_blank" rel="noopener">Ritualer</a><span>En serie kortfilm om kreative personer og deres ritualer. Inspiration til videoportrættet.</span></li></ul></section></div></div></details><details class="rx" data-emne="Foto" hidden><summary><span>Værktøjer og inspiration</span><small>Lightroom, Photoshop, Photopea</small></summary><div class="rx-body"><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.adobe.com/products/photoshop-lightroom.html" target="_blank" rel="noopener">Lightroom</a><span>Til at fremkalde og farvegrade billeder.</span></li><li><a href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener">Photoshop</a><span>Til retouchering og billedmanipulation.</span></li><li><a href="https://www.photopea.com/" target="_blank" rel="noopener">Photopea</a><span>Billedredigering i browseren uden installation.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="ressourcer.html">Fotos og mockups</a><span>Fotos at øve med står på siden Ressourcer.</span></li></ul></section></div></div></details><details class="rx" data-emne="Fysiske produkter og 3D" hidden><summary><span>Værktøjer og inspiration</span><small>Dimension, Blender</small></summary><div class="rx-body"><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.adobe.com/products/dimension.html" target="_blank" rel="noopener">Dimension</a><span>3D-mockups af emballage og produkter.</span></li><li><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a><span>Gratis 3D-program, men med et stejlt læringsforløb.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="ressourcer.html">Mockups</a><span>Samlet på siden Ressourcer.</span></li></ul></section><section><h4>Personer at følge</h4><ul><li><a href="https://www.youtube.com/watch?v=EapmwCmB2ZU" target="_blank" rel="noopener">Simone Giertz</a><span>Opfinder, der bygger skøre maskiner. Fra Martins watchlist.</span></li></ul></section></div></div></details><details class="rx" data-emne="Creative coding" hidden><summary><span>Værktøjer og inspiration</span><small>p5.js, Processing</small></summary><div class="rx-body"><div class="rx-video"><h4>Start her</h4><button type="button" class="yt" data-id="K_7ECqNlTtE" aria-label="Afspil: Matt D Smith"><img src="https://i.ytimg.com/vi/K_7ECqNlTtE/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6.5v11l9-5.5z" fill="currentColor"/></svg></span></button><p><strong>Matt D Smith</strong><br>Fra Martins watchlist: at bygge sine egne værktøjer med AI.</p></div><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://p5js.org/" target="_blank" rel="noopener">p5.js</a><span>Kreativ kode i browseren, nemt at komme i gang med.</span></li><li><a href="https://processing.org/" target="_blank" rel="noopener">Processing</a><span>Skitsebog til kode med et stort fællesskab.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a><span>Alle funktioner med eksempler.</span></li><li><a href="https://processing.org/reference" target="_blank" rel="noopener">Processing reference</a><span>Alle funktioner med eksempler.</span></li></ul></section><section><h4>Personer at følge</h4><ul><li><a href="https://www.instagram.com/antoncreations/" target="_blank" rel="noopener">Anton (Instagram)</a><span>Inspiration til opgaven om at vibe-code sit eget værktøj.</span></li><li><a href="https://www.youtube.com/watch?v=K_7ECqNlTtE" target="_blank" rel="noopener">Matt D Smith</a><span>Viser, hvordan han bygger egne værktøjer med AI.</span></li></ul></section></div></div></details><details class="rx" data-emne="Visual Identity" hidden><summary><span>Værktøjer og inspiration</span><small>Illustrator, Figma, Affinity</small></summary><div class="rx-body"><div class="rx-video"><h4>Start her</h4><iframe src="https://player.vimeo.com/video/1087172424?dnt=1" title="DixonBaxi Basics" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><p><strong>DixonBaxi Basics</strong><br>Fra Martins watchlist: grundtankerne bag et bureaus arbejde med brands.</p></div><div class="rx-cols"><section><h4>Værktøjer</h4><ul><li><a href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener">Illustrator</a><span>Til logoer og vektorgrafik.</span></li><li><a href="https://www.figma.com/" target="_blank" rel="noopener">Figma</a><span>Til systemer, farver og eksempler på brug.</span></li><li><a href="https://www.affinity.studio/" target="_blank" rel="noopener">Affinity</a><span>Gratis alternativ til vektor og layout.</span></li></ul></section><section><h4>Ressourcer</h4><ul><li><a href="ressourcer.html">Skrifttyper og mockups</a><span>Samlet på siden Ressourcer.</span></li></ul></section><section><h4>Personer at følge</h4><ul><li><a href="https://www.youtube.com/watch?v=LCfBYE97rFk" target="_blank" rel="noopener">Paula Scher</a><span>Grafisk designer. Se hendes afsnit i Abstract.</span></li><li><a href="https://www.youtube.com/watch?v=KZ0GmOAaQg0" target="_blank" rel="noopener">Simon Dixon</a><span>Medstifter af DixonBaxi. Om kreativitet og branding.</span></li><li><a href="https://www.youtube.com/watch?v=YG_Ipmux2cM" target="_blank" rel="noopener">Jessica Walsh</a><span>Designer og kreativ direktør bag bureauet &amp;Walsh.</span></li></ul></section></div></div></details></div></div>
+</main>
+<script>
+(function(){
+  var EMNER=["Layout og print", "Motion", "Video", "Foto", "Fysiske produkter og 3D", "Creative coding", "Visual Identity"], TEKST={"Layout og print": {"lead": "Typografi, grid og ops\u00e6tning til print. Du kan fx s\u00e6tte et magasinopslag eller en folder, hvor tekst og billeder f\u00f8lger et fast grid, s\u00e5 det hele f\u00f8les gennemt\u00e6nkt.", "resultat": "Et f\u00e6rdigt opslag eller en folder.", "proces": "Vis dit grid og dine valg."}, "Motion": {"lead": "Bev\u00e6gelse, timing og rytme. Du kan fx lave et ur, der g\u00e5r amok, en Spotify Canvas, et s\u00e6t animerede ikoner eller en kort reel, hvor grafikken f\u00e5r liv.", "resultat": "En kort animation eller loop.", "proces": "Vis tidslinjen og hvordan du har bygget bev\u00e6gelsen."}, "Video": {"lead": "Film og klip. Du kan fx lave en serie shorts om livet som studerende eller et lille videoportr\u00e6t af en person og klippe det med rytme, lyd og en tydelig historie.", "resultat": "En kort, klippet video.", "proces": "Vis dine klip, tidslinjen og hvordan du har bygget historien."}, "Foto": {"lead": "Fotografi og billedbehandling. Du kan fx tage \u00e9t billede og skabe fire vidt forskellige stemninger med lys, farve og effekter i Lightroom og Photoshop.", "resultat": "Et lille fotoprojekt, du kan vise frem.", "proces": "Vis dine originaler og de valg, du tog i redigeringen."}, "Fysiske produkter og 3D": {"lead": "Design, der skal sidde p\u00e5 noget. Du kan fx lave \u00f8lm\u00e6rkater eller unikke kort og vise dem som 3D-mockups i Adobe Dimension eller i Blender og Spline.", "resultat": "Produktet i brug, i en scene.", "proces": "Vis, hvordan scenen er bygget."}, "Creative coding": {"lead": "Kode som designv\u00e6rkt\u00f8j i Processing eller p5.js. Du kan fx lave en plakat, der aldrig bliver ens, typografi der reagerer p\u00e5 lyd eller kamera, eller data, der bliver til et m\u00f8nster. En AI kan hj\u00e6lpe dig med at bygge dine egne v\u00e6rkt\u00f8jer, og fantasien s\u00e6tter n\u00e6sten de eneste gr\u00e6nser.", "resultat": "Et generativt billede, et interaktivt v\u00e6rk eller et v\u00e6rkt\u00f8j, der skaber et unikt udtryk.", "proces": "Vis koden, de parametre og prompts, du skruede p\u00e5, og hvad der overraskede dig."}, "Visual Identity": {"lead": "Et nyt udtryk til en afsender: logo, farver, typografi og eksempler p\u00e5 brug. Du v\u00e6lger mellem Fortuna Hj\u00f8rring, Merkur Andelskasse og branding af den kreative sektion her p\u00e5 EAAA.", "resultat": "Logo med varianter og mockups.", "proces": "Vis skitser og valg frem mod det endelige."}};
+  var TOOLS=["Illustrator", "Photoshop", "Figma", "Processing", "p5.js", "AI", "InDesign", "After Effects", "Blender", "Begynder", "Middel", "\u00d8vet", "Layout og print", "Motion", "Video", "Foto", "Fysiske produkter og 3D", "Creative coding", "Visual Identity"];  // programmer og emner i den rækkefølge, filterknapperne vises
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  function has(c,v){return (c.getAttribute('data-group')||'').split('|').indexOf(v)>-1;}
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  var bar=document.getElementById('bar');
+  var count=document.getElementById('count');
+  var intro=document.getElementById('intro');
+  var tips=document.getElementById('tips');
+  var rov=document.getElementById('retninger'), rhead=document.getElementById('rhead');
+  var rcards=[].slice.call(document.querySelectorAll('.rcard'));
+  var tab=tabs[0].getAttribute('data-tab'), tool='', gtool={};
+  function gsecOf(c){var s=c.closest?c.closest('.gsec'):null;return s?s.getAttribute('data-gu'):'';}
+  function inTab(c){return c.getAttribute('data-uge')===tab;}
+  function render(){
+    var mine=cards.filter(inTab);
+    var isR=(tab==='2');
+    if(tool&&!(isR&&EMNER.indexOf(tool)>-1)&&!mine.some(function(c){return has(c,tool);}))tool='';
+    if(!isR&&EMNER.indexOf(tool)>-1)tool='';
+    var n=0;
+    var isG=(tab==='game');
+    cards.forEach(function(c){var t=isG?(gtool[gsecOf(c)]||''):tool;var ok=inTab(c)&&(!t||has(c,t))&&!(isR&&!tool);c.hidden=!ok;if(ok)n++;});
+    [].slice.call(document.querySelectorAll('.grp')).forEach(function(g){
+      var vis=[].slice.call(g.querySelectorAll('.card')).filter(function(c){return !c.hidden;}).length;
+      g.hidden=g.getAttribute('data-uge')!==tab||vis===0;
+      var gc=g.querySelector('.gcount');if(gc)gc.textContent='('+vis+')';
+    });
+    [].slice.call(document.querySelectorAll('.gsec')).forEach(function(g){
+      var gu=g.getAttribute('data-gu'), all=[].slice.call(g.querySelectorAll('.card'));
+      var vis=all.filter(function(c){return !c.hidden;}).length;
+      g.hidden=!isG;
+      var gc=g.querySelector('.gcount');if(gc)gc.textContent='('+vis+')';
+      var gb=g.querySelector('.gbar');if(!gb)return;
+      gb.innerHTML='';
+      var cur=gtool[gu]||'', list=[];
+      all.forEach(function(c){(c.getAttribute('data-group')||'').split('|').forEach(function(t){if(t&&list.indexOf(t)<0)list.push(t);});});
+      list.sort(function(a,b2){var x=TOOLS.indexOf(a),y=TOOLS.indexOf(b2);return (x<0?999:x)-(y<0?999:y);});
+      gb.hidden=list.length===0;
+      function gchip(label,val,total){
+        var bt=document.createElement('button');bt.type='button';bt.textContent=label+' ('+total+')';
+        bt.setAttribute('aria-pressed',String(val===cur));
+        bt.addEventListener('click',function(){gtool[gu]=val;render();});
+        gb.appendChild(bt);
+      }
+      if(list.length){gchip('Alle','',all.length);list.forEach(function(t){gchip(t,t,all.filter(function(c){return has(c,t);}).length);});}
+    });
+    tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===tab));if(b.getAttribute('data-tab')===tab)intro.textContent=b.getAttribute('data-intro');});
+    bar.innerHTML='';
+    function chip(label,val,total){
+      var b=document.createElement('button');b.type='button';
+      b.textContent=label+' ('+total+')';
+      b.setAttribute('aria-pressed',String(val===tool));
+      b.addEventListener('click',function(){tool=val;render();});
+      bar.appendChild(b);
+    }
+    if(!isR&&!isG){
+      chip('Alle','',mine.length);
+      var list=TOOLS.slice();
+      mine.forEach(function(c){(c.getAttribute('data-group')||'').split('|').forEach(function(t){if(t&&list.indexOf(t)<0)list.push(t);});});
+      list.forEach(function(t){
+        var k=mine.filter(function(c){return has(c,t);}).length;
+        if(k)chip(t,t,k);
+      });
+    }
+    tips.hidden=(tab!=='1');
+    bar.hidden=isR||isG||mine.length===0;
+    var showR=(isR&&!tool);
+    if(!showR&&cur>-1)lastIdx=cur;
+    rov.hidden=!showR;
+    showCarousel(showR);
+    rhead.hidden=!(isR&&tool);
+    document.body.classList.toggle('in-retning',!!(isR&&tool));
+    if(isR&&tool){
+      var d=TEKST[tool];
+      rhead.querySelector('h2').textContent=tool;
+      rhead.querySelector('.rlead').textContent=d.lead;
+      rhead.querySelector('.rres').textContent=d.resultat;
+      rhead.querySelector('.rpro').textContent=d.proces;
+    }
+    [].slice.call(document.querySelectorAll('.rx')).forEach(function(x){var on=(isR&&tool&&x.getAttribute('data-emne')===tool);x.hidden=!on;if(!on)x.open=false;});
+    count.textContent=isR&&!tool?'':(isR&&tool&&n===0?'Opgaverne til denne retning er ikke lavet endnu.':(isG?'':n+(n===1?' opgave':' opgaver')));
+    var key=tabs.filter(function(b){return b.getAttribute('data-tab')===tab;})[0].getAttribute('data-key');
+    try{history.replaceState(null,'','#'+key+(tool&&!isG?'/'+encodeURIComponent(tool):''));}catch(e){}
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-tab');tool='';render();});});
+  var omb=document.getElementById('omo-b'), omp=document.getElementById('omo-p');
+  function omSet(on){omp.hidden=!on;omb.setAttribute('aria-expanded',String(on));}
+  omb.addEventListener('click',function(e){e.stopPropagation();omSet(omp.hidden);});
+  document.addEventListener('click',function(e){if(!omp.hidden&&!omp.contains(e.target))omSet(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!omp.hidden){omSet(false);omb.focus();}});
+  var track=document.getElementById('rtrack'), dotsEl=document.getElementById('rdots');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=-1, rInit=false;
+  function setActive(i){
+    if(i===cur)return;cur=i;
+    rcards.forEach(function(c,k){
+      var on=(k===i);c.classList.toggle('on',on);
+      var v=c.querySelector('video');
+      if(v){
+        if(on){v.preload='auto';if(!calm){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}
+        else v.pause();
+      }
+    });
+    [].slice.call(dotsEl.children).forEach(function(d,k){d.setAttribute('aria-selected',String(k===i));if(k===i)dotsEl.scrollTo({left:d.offsetLeft-(dotsEl.clientWidth-d.offsetWidth)/2,behavior:calm?'auto':'smooth'});});
+  }
+  function goTo(i,smooth){
+    i=Math.max(0,Math.min(rcards.length-1,i));
+    track.scrollTo({left:rcards[i].offsetLeft-track.offsetLeft,behavior:smooth&&!calm?'smooth':'auto'});
+    setActive(i);
+  }
+  if(track&&rcards.length){
+    rcards.forEach(function(c,k){
+      var d=document.createElement('button');d.type='button';d.setAttribute('role','tab');
+      d.textContent=c.getAttribute('data-emne');
+      d.addEventListener('click',function(){goTo(k,true);});
+      dotsEl.appendChild(d);
+    });
+    document.getElementById('rprev').addEventListener('click',function(){goTo(cur-1,true);});
+    document.getElementById('rnext').addEventListener('click',function(){goTo(cur+1,true);});
+    var tmr=null;
+    track.addEventListener('scroll',function(){
+      if(!rInit)return;clearTimeout(tmr);
+      tmr=setTimeout(function(){var step=rcards.length>1?rcards[1].offsetLeft-rcards[0].offsetLeft:track.clientWidth;setActive(Math.round(track.scrollLeft/step));},90);
+    });
+    track.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();goTo(cur+1,true);}
+      if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1,true);}
+    });
+  }
+  // kaldes, når karrusellen vises: første gang lander den på en tilfældig retning
+  function showCarousel(vis){
+    if(!track||!rcards.length)return;
+    document.body.classList.toggle('has-rbar',vis);
+    if(!vis){rcards.forEach(function(c){var v=c.querySelector('video');if(v)v.pause();});cur=-1;return;}
+    if(!rInit){rInit=true;cur=-1;goTo(Math.floor(Math.random()*rcards.length),false);}
+    else{var k=cur<0?lastIdx:cur;cur=-1;goTo(k,false);}
+    fitCarousel();
+  }
+  var lastIdx=0;
+  // på lave skærme ruller siden, så fanerne ligger øverst, og hele kortet er synligt over skifteren
+  function fitCarousel(){
+    if(innerWidth<=800)return;
+    var tb=document.querySelector('.tabs');
+    setTimeout(function(){
+      var r=track.getBoundingClientRect();
+      if(r.bottom>innerHeight-84)window.scrollTo(0,Math.max(0,window.scrollY+tb.getBoundingClientRect().top-14));
+    },60);
+  }
+  rcards.forEach(function(r){r.addEventListener('click',function(){tool=r.getAttribute('data-emne');render();window.scrollTo(0,0);});});
+  rhead.querySelector('.rback').addEventListener('click',function(){tool='';render();});
+  document.addEventListener('click',function(e){var b=e.target.closest('.rx .yt');if(!b)return;var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Video';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;b.replaceWith(f);});
+  var h=decodeURIComponent((location.hash||'').slice(1)).split('/');
+  tabs.forEach(function(b){if(b.getAttribute('data-key')===h[0])tab=b.getAttribute('data-tab');});
+  if(h[1]&&TOOLS.indexOf(h[1])>-1)tool=h[1];
+  render();
+})();
+</script>
+<script>
+(function(){
+  var T=new Date("2020-01-01T00:00:00+01:00").getTime(), LAAST=false;
+  var nedt=document.getElementById('nedt'), opg=document.getElementById('opg'), msg=document.getElementById('nmsg');
+  var el={d:document.getElementById('nd'),h:document.getElementById('nh'),m:document.getElementById('nm'),s:document.getElementById('ns')};
+  var un={d:document.getElementById('ud'),h:document.getElementById('uh'),m:document.getElementById('um'),s:document.getElementById('us')};
+  var aaben=false;
+  function tick(){
+    var s=Math.max(0,Math.floor((T-Date.now())/1000));
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;
+    el.d.textContent=d;el.h.textContent=h;el.m.textContent=m;el.s.textContent=c;
+    un.d.textContent=d===1?'dag':'dage';un.h.textContent=h===1?'time':'timer';un.m.textContent=m===1?'minut':'minutter';un.s.textContent=c===1?'sekund':'sekunder';
+    if(s===0&&!aaben){
+      aaben=true;
+      if(LAAST){msg.textContent='Opgaverne er åbnet. Siden opdateres om et øjeblik.';setTimeout(function(){location.reload();},4000+Math.random()*30000);}
+      else{nedt.hidden=true;opg.hidden=false;window.dispatchEvent(new Event('resize'));}
+    }
+  }
+  var ven=document.getElementById('ven'),vx=document.getElementById('ven-x');
+  vx.addEventListener('click',function(){ven.hidden=true;});  // huskes ikke: ved genindlæsning eller når man kommer tilbage, er han der igen
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
