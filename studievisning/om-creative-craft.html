@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><style>.ccvis{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);overflow-x:auto;padding:5px;border-radius:999px;background:#111;border:1px solid #7cff5a;box-shadow:0 8px 28px rgba(0,0,0,.55);color:#fff;font:600 13px/1 system-ui,sans-serif;white-space:nowrap}.ccvis span{padding:0 8px 0 9px;opacity:.75}.ccvis button,.ccvis a{border:0;border-radius:999px;padding:8px 10px;background:none;color:#fff;font:inherit;text-decoration:none;cursor:pointer}.ccvis [aria-pressed=true]{background:#7cff5a;color:#0b0b0b}body{padding-bottom:4.5rem}@media (max-width:520px){.ccvis{flex-wrap:wrap;justify-content:center;width:calc(100vw - 16px);border-radius:20px}.ccvis span{display:none}body{padding-bottom:7rem}}</style><script>(function(){
+var VALG=[['start','Før start',null],['4','4. jan','2027-01-04T10:05:00+01:00'],['7','7. jan','2027-01-07T08:05:00+01:00'],['13','13. jan','2027-01-13T08:05:00+01:00']];
+var k='4';try{k=sessionStorage.getItem('ccdato')||'4';}catch(e){}
+var v=VALG.filter(function(x){return x[0]===k;})[0]||VALG[1];
+var rigtig=Date.now.bind(Date),start=rigtig(),maal=v[2]?new Date(v[2]).getTime():Math.min(start,new Date('2027-01-03T10:00:00+01:00').getTime());
+Date.now=function(){return maal+(rigtig()-start);};
+document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('nav');d.className='ccvis';d.setAttribute('aria-label','Studievisning');
+d.innerHTML='<span>Studerende ser</span>';
+VALG.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.setAttribute('aria-pressed',String(x[0]===v[0]));
+b.addEventListener('click',function(){try{sessionStorage.setItem('ccdato',x[0]);}catch(e){}location.reload();});d.appendChild(b);});
+var a=document.createElement('a');a.href='#';a.textContent='Alt åbent';
+a.addEventListener('click',function(e){e.preventDefault();location.href='../'+(location.pathname.split('/').pop()||'index.html')+location.hash;});d.appendChild(a);
+document.body.appendChild(d);});})();</script><meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="index.html"><a href="index.html">Creative Craft</a>
